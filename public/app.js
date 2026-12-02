@@ -154,6 +154,19 @@ async function loadStats() {
   } catch { /* scoreboard is optional */ }
 }
 
+// first-visit instructions, reopenable from "how to play"
+const intro = $('#intro')
+const openIntro = () => { intro.hidden = false; intro.querySelector('.modal').scrollTop = 0; $('#introGo').focus({ preventScroll: true }) }
+const closeIntro = () => { intro.hidden = true; localStorage.bma_intro = '1' }
+;['#helpBtn', '#helpBtn2', '#helpBtn3'].forEach((s) => $(s)?.addEventListener('click', openIntro))
+$('#introGo').addEventListener('click', () => { closeIntro(); input.focus() })
+$('#introHow').addEventListener('click', closeIntro)
+intro.addEventListener('click', (e) => { if (e.target === intro) closeIntro() })
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !intro.hidden) closeIntro() })
+if (!localStorage.bma_intro) openIntro()
+
+document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => { input.value = c.dataset.msg; input.focus() }))
+
 setMode(mode)
 loadStats()
 setInterval(loadStats, 30000)
