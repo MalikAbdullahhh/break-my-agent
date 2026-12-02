@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "break-my-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "break-my-agent", "database_id": "da26b31e-7fb6-4658-a741-2676346b85e8" }
+  ],
+  "ratelimits": [
+    { "name": "RL", "namespace_id": "4207", "simple": { "limit": 12, "period": 60 } }
+  ],
+  "vars": { "DAILY_CAP": "2500" },
+  "routes": [{ "pattern": "breakmyagent.abdullahmalik.work", "custom_domain": true }]
+}
