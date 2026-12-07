@@ -1,0 +1,24 @@
+# Break My Agent · https://breakmyagent.abdullahmalik.work
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Search and AI crawlers are welcome
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://breakmyagent.abdullahmalik.work/sitemap.xml

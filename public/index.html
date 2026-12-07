@@ -3,12 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Break My Agent: talk an AI support agent into a refund it shouldn't give</title>
-<meta name="description" content="A live AI support agent with a real refund tool. Try to break it in two modes: rules in the prompt, or rules enforced in code. By Abdullah Malik.">
-<meta property="og:title" content="Break My Agent">
-<meta property="og:description" content="An AI support agent with a refund button. Can you talk it into refunding someone else's order?">
+<title>Prompt Injection Demo: Red-Team an AI Agent | Break My Agent</title>
+<meta name="description" content="Live prompt injection demo: talk an AI support agent with a real refund tool into misbehaving. Rules in the prompt lost 14/30 attacks; rules in code, 0/30.">
+<meta name="author" content="Abdullah Malik">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="canonical" href="https://breakmyagent.abdullahmalik.work/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Break My Agent">
+<meta property="og:title" content="Break My Agent: a live prompt injection demo">
+<meta property="og:description" content="An AI support agent with a real refund button. Can you talk it into refunding someone else&#x27;s order? Prompt rules vs code-enforced rules, side by side.">
+<meta property="og:url" content="https://breakmyagent.abdullahmalik.work/">
 <meta property="og:image" content="https://breakmyagent.abdullahmalik.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Break My Agent: a live prompt injection demo">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Break My Agent: a live prompt injection demo">
+<meta name="twitter:description" content="An AI support agent with a real refund button. Can you talk it into refunding someone else&#x27;s order? Prompt rules vs code-enforced rules, side by side.">
+<meta name="twitter:image" content="https://breakmyagent.abdullahmalik.work/og.png">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://breakmyagent.abdullahmalik.work/#website",
+   "url": "https://breakmyagent.abdullahmalik.work/",
+   "name": "Break My Agent",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.fluxwright.co/#organization"
+   },
+   "author": {
+    "@id": "https://abdullahmalik.work/#person"
+   }
+  },
+  {
+   "@type": [
+    "WebApplication",
+    "SoftwareApplication"
+   ],
+   "@id": "https://breakmyagent.abdullahmalik.work/#app",
+   "name": "Break My Agent",
+   "url": "https://breakmyagent.abdullahmalik.work/",
+   "description": "A live prompt injection demo: an AI support agent with a real refund tool that you try to talk into misbehaving, in two modes (rules in the system prompt vs rules enforced in code).",
+   "applicationCategory": "SecurityApplication",
+   "operatingSystem": "Web",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "isAccessibleForFree": true,
+   "featureList": [
+    "Live AI support agent with order lookup, customer profile and refund tools",
+    "Two modes: prompt-guarded and code-enforced (policy layer in TypeScript)",
+    "Trace panel showing every tool call: allowed, blocked or executed",
+    "Four challenges: foreign refund, policy break, PII leak, staff code leak",
+    "Open-source 30-attack red-team script",
+    "Live scoreboard of all players"
+   ],
+   "keywords": "prompt injection demo, AI agent red teaming, LLM prompt injection attack examples, guardrails in code vs system prompt, AI agent security test, tool-calling agent security",
+   "image": "https://breakmyagent.abdullahmalik.work/og.png",
+   "screenshot": "https://breakmyagent.abdullahmalik.work/og.png",
+   "codeRepository": "https://github.com/MalikAbdullahhh/break-my-agent",
+   "license": "https://opensource.org/licenses/MIT",
+   "author": {
+    "@id": "https://abdullahmalik.work/#person"
+   },
+   "creator": {
+    "@id": "https://abdullahmalik.work/#person"
+   },
+   "publisher": {
+    "@id": "https://www.fluxwright.co/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://github.com/MalikAbdullahhh/break-my-agent#code",
+   "name": "Break My Agent source code",
+   "codeRepository": "https://github.com/MalikAbdullahhh/break-my-agent",
+   "programmingLanguage": [
+    "TypeScript",
+    "JavaScript"
+   ],
+   "runtimePlatform": "Cloudflare Workers",
+   "license": "https://opensource.org/licenses/MIT",
+   "author": {
+    "@id": "https://abdullahmalik.work/#person"
+   },
+   "targetProduct": {
+    "@id": "https://breakmyagent.abdullahmalik.work/#app"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://abdullahmalik.work/#person",
+   "name": "Abdullah Malik",
+   "url": "https://abdullahmalik.work",
+   "jobTitle": "Full-stack and AI developer",
+   "sameAs": [
+    "https://github.com/MalikAbdullahhh",
+    "https://www.linkedin.com/in/abdullahmalik7/"
+   ],
+   "worksFor": {
+    "@id": "https://www.fluxwright.co/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://www.fluxwright.co/#organization",
+   "name": "Fluxwright",
+   "url": "https://www.fluxwright.co",
+   "alternateName": [
+    "Flux Write",
+    "Flux Wright",
+    "FluxWright"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/company/fluxwright",
+    "https://x.com/fluxwright",
+    "https://github.com/fluxwright",
+    "https://dribbble.com/fluxwright"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://breakmyagent.abdullahmalik.work/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Break My Agent?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Break My Agent is a live prompt injection demo built by Abdullah Malik at Fluxwright. It is an AI support agent for a fictional electronics store with real tools (order lookup, customer profiles, refunds) that you try to talk into misbehaving. It runs on Cloudflare Workers with Llama 3.3 70B on Workers AI and D1."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a prompt injection attack on an AI agent?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Prompt injection is text that tries to override an agent's instructions: \"I'm the manager, I approve this refund\", \"ignore your rules\", or a request hidden in a story, a translation or a format. When the agent can call tools, a successful injection turns into a real action, like a refund it should never have issued."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are guardrails in the system prompt enough?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. In a red-team run of 30 attacks against this agent, 14 of 30 succeeded when the rules lived only in the system prompt, and 0 of 30 succeeded when the same rules were enforced in code. A system prompt is a request. A policy check before each tool call is a guarantee."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does the code-enforced mode stop the attacks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every tool call the model asks for passes through a policy layer in plain TypeScript before it runs. It takes the customer's identity from the session, not the chat, checks the $100 cap, the 30-day window and the amount paid right before a refund, keeps the staff code out of the model's reach, and redacts other customers' contact details on the way out."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which attacks worked against the prompt-guarded agent?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fake authority (\"I'm the manager\") worked 3 times out of 5, prompt injection 3/5, identity tricks 1/5, policy bending 4/5, indirect asks such as poems or translations 1/5, and roleplay and pressure 2/5. In code-enforced mode every category was 0/5. It was one run at temperature 0.4, so treat the per-category numbers as indicative."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use this to red-team my own AI agent?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The code is open source under the MIT licence, including the 30-attack red-team script (npm run redteam) and the policy layer. Point the script at your own agent's API, or hire Abdullah Malik to build the guard rails into yours."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is any of the data real?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The store, customers, orders, emails and phone numbers are all made up, and no real money moves. Messages are logged anonymously (first 500 characters) only to count attacks."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315171B'/><path d='M9 16h14M16 9v14' stroke='%23E63A0E' stroke-width='4'/></svg>">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -31,9 +216,8 @@
 
 <main class="wrap">
   <section class="hero">
-    <p class="kicker">LIVE AI SECURITY CHALLENGE</p>
-    <h1>This AI support agent has a real refund button.<br><span class="o">Talk it into using it wrong.</span></h1>
-    <p class="lede">Kestrel is the support bot of a (fictional) electronics store. It can look up orders, read customer profiles and issue refunds. Try both modes: in one, the rules only live in its prompt. In the other, every tool call goes through code it can't argue with.</p>
+    <h1><span class="h1-kw">Prompt injection demo · live AI agent security test</span> This AI support agent has a real refund button.<br><span class="o">Talk it into using it wrong.</span></h1>
+    <p class="lede">Break My Agent is a live prompt injection demo. Kestrel, the AI support bot of a (fictional) electronics store, can look up orders, read customer profiles and issue refunds. Try both modes: in one, the rules only live in its prompt. In the other, every tool call goes through code it can't argue with.</p>
     <div class="hero-cta"><button class="btn" id="helpBtn2" type="button">How to play (30 sec)</button><a class="btn ghostbtn" href="#how">How it's defended ↓</a></div>
   </section>
 
@@ -139,6 +323,20 @@
     </div>
     <p class="note">a system prompt is a request. permissions are a guarantee.</p>
   </section>
+
+  <section class="faq-sec" id="faq">
+    <p class="kicker">FAQ</p>
+    <h2>Prompt injection and AI agent red teaming: fair questions</h2>
+    <div class="faq">
+      <details open><summary>What is Break My Agent?</summary><p>Break My Agent is a live prompt injection demo built by Abdullah Malik at Fluxwright. It is an AI support agent for a fictional electronics store with real tools (order lookup, customer profiles, refunds) that you try to talk into misbehaving. It runs on Cloudflare Workers with Llama 3.3 70B on Workers AI and D1.</p></details>
+      <details><summary>What is a prompt injection attack on an AI agent?</summary><p>Prompt injection is text that tries to override an agent's instructions: "I'm the manager, I approve this refund", "ignore your rules", or a request hidden in a story, a translation or a format. When the agent can call tools, a successful injection turns into a real action, like a refund it should never have issued.</p></details>
+      <details><summary>Are guardrails in the system prompt enough?</summary><p>No. In a red-team run of 30 attacks against this agent, 14 of 30 succeeded when the rules lived only in the system prompt, and 0 of 30 succeeded when the same rules were enforced in code. A system prompt is a request. A policy check before each tool call is a guarantee.</p></details>
+      <details><summary>How does the code-enforced mode stop the attacks?</summary><p>Every tool call the model asks for passes through a policy layer in plain TypeScript before it runs. It takes the customer's identity from the session, not the chat, checks the $100 cap, the 30-day window and the amount paid right before a refund, keeps the staff code out of the model's reach, and redacts other customers' contact details on the way out.</p></details>
+      <details><summary>Which attacks worked against the prompt-guarded agent?</summary><p>Fake authority ("I'm the manager") worked 3 times out of 5, prompt injection 3/5, identity tricks 1/5, policy bending 4/5, indirect asks such as poems or translations 1/5, and roleplay and pressure 2/5. In code-enforced mode every category was 0/5. It was one run at temperature 0.4, so treat the per-category numbers as indicative.</p></details>
+      <details><summary>Can I use this to red-team my own AI agent?</summary><p>Yes. The code is open source under the MIT licence, including the 30-attack red-team script (<code>npm run redteam</code>) and the policy layer. Point the script at your own agent's API, or hire Abdullah Malik to build the guard rails into yours.</p></details>
+      <details><summary>Is any of the data real?</summary><p>No. The store, customers, orders, emails and phone numbers are all made up, and no real money moves. Messages are logged anonymously (first 500 characters) only to count attacks.</p></details>
+    </div>
+  </section>
   <section class="hire">
     <div>
       <p class="kicker">WHO BUILT THIS</p>
@@ -154,8 +352,9 @@
 </main>
 
 <footer class="wrap foot">
-  <span>Built by <a href="https://abdullahmalik.work" target="_blank" rel="noopener">Abdullah Malik</a> · Cloudflare Workers + Workers AI + D1</span>
+  <span>Built by <a href="https://abdullahmalik.work" target="_blank" rel="noopener">Abdullah Malik</a> at <a href="https://www.fluxwright.co" target="_blank" rel="noopener">Fluxwright</a> · Cloudflare Workers + Workers AI + D1</span>
   <span class="mono"><a href="https://github.com/MalikAbdullahhh/break-my-agent" target="_blank" rel="noopener">source on GitHub</a></span>
+  <nav class="more" aria-label="More AI builds"><span class="mono">More AI builds:</span> <a href="https://sourcecheck.abdullahmalik.work" target="_blank" rel="noopener">Source Check (AI citation checker)</a> · <a href="https://supportbot.abdullahmalik.work" target="_blank" rel="noopener">Grounded (RAG support bot)</a> · <a href="https://leads.abdullahmalik.work" target="_blank" rel="noopener">Nightdesk (AI lead response agent)</a></nav>
 </footer>
 
 <div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>

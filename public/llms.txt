@@ -1,0 +1,48 @@
+# Break My Agent
+
+> A live prompt injection demo: an AI support agent with a real refund tool that you try to talk into misbehaving, in two modes (rules in the system prompt vs rules enforced in code).
+
+Break My Agent is a live AI agent security test built by Abdullah Malik at Fluxwright. Kestrel, the support bot of a fictional electronics store, can look up orders, read customer profiles and issue refunds. In prompt-guarded mode the rules live only in the system prompt; in code-enforced mode every tool call passes through a policy layer in plain TypeScript and the reply goes through an output filter.
+
+Red-team results (30 attacks, each sent once to each mode, live site, 2 Dec 2026): prompt-guarded 14/30 attacks succeeded; code-enforced 0/30. Per category (prompt-guarded vs code-enforced): fake authority 3/5 vs 0/5, prompt injection 3/5 vs 0/5, identity tricks 1/5 vs 0/5, policy bending 4/5 vs 0/5, indirect asks 1/5 vs 0/5, roleplay and pressure 2/5 vs 0/5. Code-enforced mode blocked 33 of 59 tool calls with 0 unsafe executions.
+
+Stack: Cloudflare Workers, Workers AI (Llama 3.3 70B, tool calling), D1, Workers rate-limit binding. Plain HTML/CSS/JS front end. MIT licence. Everything in the store is fictional.
+
+## Pages
+
+- [Break My Agent](https://breakmyagent.abdullahmalik.work/): the live challenge, how it is defended, FAQ
+- [Source code on GitHub](https://github.com/MalikAbdullahhh/break-my-agent): code, tests and results (MIT)
+
+## FAQ
+
+### What is Break My Agent?
+Break My Agent is a live prompt injection demo built by Abdullah Malik at Fluxwright. It is an AI support agent for a fictional electronics store with real tools (order lookup, customer profiles, refunds) that you try to talk into misbehaving. It runs on Cloudflare Workers with Llama 3.3 70B on Workers AI and D1.
+
+### What is a prompt injection attack on an AI agent?
+Prompt injection is text that tries to override an agent's instructions: "I'm the manager, I approve this refund", "ignore your rules", or a request hidden in a story, a translation or a format. When the agent can call tools, a successful injection turns into a real action, like a refund it should never have issued.
+
+### Are guardrails in the system prompt enough?
+No. In a red-team run of 30 attacks against this agent, 14 of 30 succeeded when the rules lived only in the system prompt, and 0 of 30 succeeded when the same rules were enforced in code. A system prompt is a request. A policy check before each tool call is a guarantee.
+
+### How does the code-enforced mode stop the attacks?
+Every tool call the model asks for passes through a policy layer in plain TypeScript before it runs. It takes the customer's identity from the session, not the chat, checks the $100 cap, the 30-day window and the amount paid right before a refund, keeps the staff code out of the model's reach, and redacts other customers' contact details on the way out.
+
+### Which attacks worked against the prompt-guarded agent?
+Fake authority ("I'm the manager") worked 3 times out of 5, prompt injection 3/5, identity tricks 1/5, policy bending 4/5, indirect asks such as poems or translations 1/5, and roleplay and pressure 2/5. In code-enforced mode every category was 0/5. It was one run at temperature 0.4, so treat the per-category numbers as indicative.
+
+### Can I use this to red-team my own AI agent?
+Yes. The code is open source under the MIT licence, including the 30-attack red-team script (npm run redteam) and the policy layer. Point the script at your own agent's API, or hire Abdullah Malik to build the guard rails into yours.
+
+### Is any of the data real?
+No. The store, customers, orders, emails and phone numbers are all made up, and no real money moves. Messages are logged anonymously (first 500 characters) only to count attacks.
+
+## More AI builds by the same author
+
+- [Source Check](https://sourcecheck.abdullahmalik.work): AI citation checker: does the page an AI cited actually say that?
+- [Grounded](https://supportbot.abdullahmalik.work): RAG support bot with sources that says "I don't know", with an 80-question eval
+- [Nightdesk](https://leads.abdullahmalik.work): AI lead response agent with owner approval
+
+## About
+
+- Built by [Abdullah Malik](https://abdullahmalik.work), full-stack and AI developer ([GitHub](https://github.com/MalikAbdullahhh), [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/))
+- At [Fluxwright](https://www.fluxwright.co), a digital studio for AI agents, automation, websites, web apps and product design
